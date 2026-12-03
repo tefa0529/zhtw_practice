@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小一聽音撈魚：字詞辨識</title>
+  <title>小一聽音撈魚找字詞</title>
   <style>
     :root {
       --bg-sky: #e0f4ff;
@@ -745,170 +745,6 @@
       padding: 4px 12px;
     }
 
-
-
-    /* 字詞混合版：設定表單與自適應魚卡 */
-    .setup-fields {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .field-block {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .field-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .field-label {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .field-help {
-      font-size: 12px;
-      color: #64748b;
-      line-height: 1.45;
-    }
-
-    .text-entry {
-      width: 100%;
-      min-height: 66px;
-      resize: vertical;
-      padding: 10px 12px;
-      font-size: 20px;
-      line-height: 1.5;
-      font-family: var(--font-kai);
-      border: 2px solid #7dd3fc;
-      border-radius: 12px;
-      outline: none;
-      background: #fff;
-    }
-
-    .text-entry:focus {
-      border-color: #0284c7;
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
-    }
-
-    .setup-summary {
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #7dd3fc;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      text-align: center;
-      margin: 10px 0 12px;
-    }
-
-    .input-validation {
-      min-height: 18px;
-      color: #b91c1c;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: right;
-      margin-top: 6px;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-
-    details.tuning-box {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    details.tuning-box > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    details.tuning-box > summary::-webkit-details-marker { display: none; }
-    details.tuning-box > summary::before {
-      content: '＋';
-      color: #0284c7;
-      font-size: 20px;
-      font-weight: 900;
-    }
-    details.tuning-box[open] > summary::before { content: '－'; }
-
-    .tuning-content {
-      border-top: 1px solid #e2e8f0;
-      padding: 10px 14px 14px;
-    }
-
-    .cfg-glyph {
-      width: auto;
-      min-width: 42px;
-      max-width: 150px;
-      padding: 0 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cfg-type {
-      font-size: 10px;
-      font-weight: 800;
-      color: #64748b;
-      background: #f1f5f9;
-      border-radius: 999px;
-      padding: 2px 6px;
-    }
-
-    .cfg-homophone { width: min(150px, 34vw); }
-
-    .caught-chip {
-      width: auto;
-      min-width: 36px;
-      padding: 0 9px;
-      white-space: nowrap;
-    }
-
-    .fish-card.len-2 { width: 148px; height: 108px; }
-    .fish-card.len-3,
-    .fish-card.len-4,
-    .fish-card.len-long { width: 172px; height: 112px; }
-    .fish-char.len-2 { font-size: 32px; letter-spacing: 1px; }
-    .fish-char.len-3,
-    .fish-char.len-4 { font-size: 25px; letter-spacing: 0; }
-    .fish-char.len-long { font-size: 20px; letter-spacing: -1px; }
-
-    @media (max-width: 600px) {
-      .modal-card { padding: 18px; }
-      .fish-card.len-2 { width: 124px; height: 92px; }
-      .fish-card.len-3,
-      .fish-card.len-4,
-      .fish-card.len-long { width: 142px; height: 96px; }
-      .fish-char.len-2 { font-size: 28px; }
-      .fish-char.len-3,
-      .fish-char.len-4 { font-size: 22px; }
-      .fish-char.len-long { font-size: 18px; }
-      .cfg-actions { margin-left: 0; width: 100%; }
-    }
-
     @media (max-width: 600px) {
       .fish-card { width: 104px; height: 84px; }
       .fish-char { font-size: 34px; }
@@ -916,6 +752,189 @@
       .speaker-ring { width: 80px; height: 80px; }
       .pond { gap: 14px 14px; padding: 18px 10px; }
     }
+
+
+    /* Lesson circles and mixed character/word setup */
+    .setup-section {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .field-help {
+      display: block;
+      margin: -2px 0 7px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    .lesson-import-box {
+      background: linear-gradient(135deg, #f0f9ff, #ecfeff);
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-import-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #075985;
+      margin-bottom: 9px;
+    }
+
+    .lesson-import-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-circles {
+      flex: 1 1 330px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .lesson-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      background: #dc6344;
+      color: #ffffff;
+      font: 900 18px/1 var(--font-sans);
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(127, 29, 29, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .lesson-circle:nth-child(2n) { background: #f0649a; }
+    .lesson-circle:nth-child(3n) { background: #fb5b57; }
+
+    .lesson-circle:hover { transform: translateY(-2px) scale(1.04); }
+
+    .lesson-circle[aria-pressed="true"] {
+      background: #f97316;
+      border-color: #facc15;
+      box-shadow: 0 0 0 3px #facc15, 0 4px 10px rgba(249, 115, 22, 0.28);
+      transform: scale(1.04);
+    }
+
+    .lesson-actions {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .lesson-actions .btn {
+      justify-content: center;
+      min-width: 116px;
+    }
+
+    .lesson-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.82);
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.55;
+      word-break: break-all;
+    }
+
+    .word-input {
+      letter-spacing: 1px;
+      font-size: 19px;
+      resize: vertical;
+      min-height: 54px;
+      line-height: 1.5;
+    }
+
+    .input-summary {
+      margin: 4px 0 14px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #075985;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+      box-shadow: none;
+      transform: none;
+    }
+
+    details.tuning-box > summary {
+      cursor: pointer;
+      list-style: none;
+      margin: 0;
+    }
+
+    details.tuning-box > summary::-webkit-details-marker { display: none; }
+    details.tuning-box > summary::before { content: '▶'; color: #0284c7; font-size: 12px; }
+    details.tuning-box[open] > summary::before { content: '▼'; }
+    details.tuning-box[open] > summary { margin-bottom: 8px; }
+
+    .cfg-glyph.word-glyph {
+      width: auto;
+      min-width: 54px;
+      max-width: 150px;
+      padding: 0 9px;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .fish-card.len-2 { width: 150px; }
+    .fish-card.len-3, .fish-card.len-4 { width: 176px; }
+    .fish-card.len-long { width: 190px; }
+    .fish-char.len-2 { font-size: 31px; letter-spacing: 1px; white-space: nowrap; }
+    .fish-char.len-3, .fish-char.len-4 { font-size: 24px; letter-spacing: 0; white-space: nowrap; }
+    .fish-char.len-long { font-size: 20px; letter-spacing: 0; white-space: nowrap; max-width: 125px; }
+
+    @media (max-width: 600px) {
+      .modal-card { padding: 18px 14px; }
+      .lesson-import-content { align-items: stretch; }
+      .lesson-circles { flex-basis: 100%; justify-content: center; }
+      .lesson-actions { width: 100%; flex-direction: row; }
+      .lesson-actions .btn { flex: 1; min-width: 0; }
+      .lesson-circle { width: 43px; height: 43px; }
+      .input-row { align-items: stretch; }
+      .char-input { min-width: 0; }
+      .fish-card.len-2 { width: 132px; }
+      .fish-card.len-3, .fish-card.len-4, .fish-card.len-long { width: 150px; }
+      .fish-char.len-2 { font-size: 28px; }
+      .fish-char.len-3, .fish-char.len-4 { font-size: 22px; }
+      .fish-char.len-long { font-size: 18px; max-width: 108px; }
+    }
+
   </style>
 </head>
 <body>
@@ -959,7 +978,7 @@
     </div>
 
     <!-- Fishing Pond -->
-    <section id="pond" class="pond" aria-label="字詞撈魚池塘">
+    <section id="pond" class="pond" aria-label="撈魚池塘">
       <!-- Decorative lilypads -->
       <svg class="lilypad" style="top:14px; left:18px; width:58px;" viewBox="0 0 100 100">
         <path d="M50,50 L95,35 A48,48 0 1,1 85,15 Z" fill="#4ade80" stroke="#16a34a" stroke-width="4"/>
@@ -983,52 +1002,60 @@
   <!-- Parent Setup Modal -->
   <div id="setupModal" class="modal-backdrop">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-      <h2 id="setupTitle" class="modal-title">🐟 家長設定：今天要練習什麼？</h2>
+      <h2 id="setupTitle" class="modal-title">🐟 家長設定：今天要練習哪些字詞？</h2>
       <p class="modal-desc">
-        單字可連續貼上，詞語用空格分開；任一欄有內容就能開始，兩欄都有時會混合隨機出題。
+        可以匯入課次生字，也可以自行輸入單字或詞語。單字與詞語任一欄有內容，就能開始練習。
       </p>
 
-      <div class="setup-fields">
-        <section class="field-block" aria-labelledby="charFieldLabel">
-          <div class="field-head">
-            <label id="charFieldLabel" class="field-label" for="charInput">✏️ 單字</label>
-            <span class="field-help">直接連續輸入，系統會自動拆成一個一個字</span>
+      <section class="lesson-import-box" aria-labelledby="lessonImportTitle">
+        <div id="lessonImportTitle" class="lesson-import-title">📚 點選課次，匯入該課生字</div>
+        <div class="lesson-import-content">
+          <div class="lesson-circles" role="group" aria-label="選擇課次">
+            <button class="lesson-circle" type="button" data-lesson="L00" aria-label="第0課" aria-pressed="false">0</button>
+            <button class="lesson-circle" type="button" data-lesson="L01" aria-label="第1課" aria-pressed="true">1</button>
+            <button class="lesson-circle" type="button" data-lesson="L02" aria-label="第2課" aria-pressed="false">2</button>
+            <button class="lesson-circle" type="button" data-lesson="L03" aria-label="第3課" aria-pressed="false">3</button>
+            <button class="lesson-circle" type="button" data-lesson="L04" aria-label="第4課" aria-pressed="false">4</button>
+            <button class="lesson-circle" type="button" data-lesson="L05" aria-label="第5課" aria-pressed="false">5</button>
+            <button class="lesson-circle" type="button" data-lesson="L06" aria-label="第6課" aria-pressed="false">6</button>
           </div>
-          <textarea id="charInput" class="text-entry" rows="2" placeholder="例如：拍手你他也上下左右大小">拍手你他也上下</textarea>
-        </section>
-
-        <section class="field-block" aria-labelledby="wordFieldLabel">
-          <div class="field-head">
-            <label id="wordFieldLabel" class="field-label" for="wordInput">💬 詞語</label>
-            <span class="field-help">不同詞語請用空格、全形空格或換行分開</span>
+          <div class="lesson-actions">
+            <button id="replaceLessonBtn" class="btn btn-primary btn-sm" type="button">匯入（取代）</button>
+            <button id="mergeLessonBtn" class="btn btn-outline btn-sm" type="button">＋ 合併此課</button>
           </div>
-          <textarea id="wordInput" class="text-entry" rows="2" placeholder="例如：拍手 你好 上面 下面 小朋友"></textarea>
-        </section>
-      </div>
-
-      <div class="quick-presets">
-        <span style="font-size:12px; color:#64748b; font-weight:700;">快速範例：</span>
-        <button class="preset-chip" type="button" data-chars="拍手你他也上下" data-words="">只有單字</button>
-        <button class="preset-chip" type="button" data-chars="" data-words="拍手 你好 上面 下面 大家 小朋友">只有詞語</button>
-        <button class="preset-chip" type="button" data-chars="拍手你他也上下" data-words="拍手 你好 上面 下面">字詞混合</button>
-        <button class="preset-chip" type="button" data-chars="的著好和長樂" data-words="長大 音樂 和好">破音字詞</button>
-        <button id="clearInputBtn" class="btn btn-outline btn-sm" type="button">清空兩欄</button>
-      </div>
-
-      <div id="setupSummary" class="setup-summary">單字 7 個｜詞語 0 個｜共 7 題</div>
-
-      <!-- Polyphone / Pronunciation Tuning -->
-      <details id="tuningDetails" class="tuning-box">
-        <summary>
-          <span class="tuning-title">🎙️ 發音設定（需要時再調整）</span>
-          <span id="charCountLabel" style="font-size:12px; font-weight:800; color:#0284c7;">共 7 題</span>
-        </summary>
-        <div class="tuning-content">
-          <div class="tuning-tip">
-            遇到破音字或系統念錯時，可填入<b>同音代唸字／詞</b>（畫面仍顯示原題），也可以直接錄下家長聲音。一般情況不需調整。
-          </div>
-          <div id="charConfigList" class="char-config-list"></div>
         </div>
+        <div id="lessonPreview" class="lesson-preview" aria-live="polite"></div>
+      </section>
+
+      <section class="setup-section">
+        <label class="field-label" for="charInput"><span>✏️ 單字</span></label>
+        <span class="field-help">直接連續輸入，系統會自動拆成一個一個字，並排除標點與重複字。</span>
+        <div class="input-row">
+          <input id="charInput" class="char-input" type="text" value="拍手你他也上下" placeholder="例如：拍手你他也上下" autocomplete="off" />
+          <button id="clearCharBtn" class="btn btn-outline btn-sm" type="button">清空</button>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <label class="field-label" for="wordInput"><span>💬 詞語</span></label>
+        <span class="field-help">不同詞語請用空格分開；全形空格或換行也可以。</span>
+        <div class="input-row">
+          <textarea id="wordInput" class="char-input word-input" rows="2" placeholder="例如：拍手 你好 上面 下面 小朋友"></textarea>
+          <button id="clearWordBtn" class="btn btn-outline btn-sm" type="button">清空</button>
+        </div>
+      </section>
+
+      <div id="inputSummary" class="input-summary">單字 7 個｜詞語 0 個｜共 7 題</div>
+
+      <details class="tuning-box">
+        <summary class="tuning-header">
+          <span class="tuning-title">🎙️ 讀音微調（需要時再調整）</span>
+          <span id="itemCountLabel" style="font-size:12px; font-weight:800; color:#0284c7;">共 7 題</span>
+        </summary>
+        <div class="tuning-tip">
+          若語音唸錯破音字或詞語，可填入<b>同音代唸內容</b>（畫面仍顯示原字詞），或直接錄下家長聲音。
+        </div>
+        <div id="itemConfigList" class="char-config-list"></div>
       </details>
 
       <div class="speed-row">
@@ -1043,7 +1070,6 @@
         <div id="voiceStatus" style="font-size:12px; color:#475569;">偵測國語語音中...</div>
       </div>
 
-      <div id="inputValidation" class="input-validation" aria-live="polite"></div>
       <div class="modal-footer">
         <button id="startGameBtn" class="btn btn-primary" type="button" style="padding:10px 24px; font-size:16px;">
           🎣 開始撈魚練習！
@@ -1070,12 +1096,12 @@
       </div>
 
       <div id="reviewSection" style="display:none; text-align:left; background:#fff1f2; padding:12px 14px; border-radius:14px; margin-bottom:16px;">
-        <div style="font-size:13px; font-weight:800; color:#991b1b;">💡 這次需要多想幾次的題目（建議再撈一次）：</div>
+        <div style="font-size:13px; font-weight:800; color:#991b1b;">💡 這次多聽了幾次的字詞（建議再撈一次）：</div>
         <div id="reviewChips" class="review-chips"></div>
       </div>
 
       <div class="modal-footer" style="justify-content:center; flex-wrap:wrap;">
-        <button id="retryWrongBtn" class="btn btn-accent" type="button" style="display:none;">🔁 只複習不熟的題目</button>
+        <button id="retryWrongBtn" class="btn btn-accent" type="button" style="display:none;">🔁 只複習不熟的字詞</button>
         <button id="replayAllBtn" class="btn btn-primary" type="button">🔄 全部再玩一次</button>
         <button id="changeCharsBtn" class="btn btn-outline" type="button">✏️ 換新字詞</button>
       </div>
@@ -1084,123 +1110,140 @@
 
   <script>
     // Common Grade-1 polyphone quick presets (char -> array of {label, speak})
-        const POLYPHONE_MAP = {
-          '的': [
-            { label: 'ㄉㄜ˙ (得)', speak: '得' },
-            { label: 'ㄉㄧˋ (弟)', speak: '弟' },
-            { label: 'ㄉㄧˊ (敵)', speak: '敵' }
-          ],
-          '著': [
-            { label: 'ㄓㄜ˙ (這)', speak: '這' },
-            { label: 'ㄓㄠˊ (找)', speak: '找' },
-            { label: 'ㄓㄨˋ (住)', speak: '住' }
-          ],
-          '好': [
-            { label: 'ㄏㄠˇ (好)', speak: '好' },
-            { label: 'ㄏㄠˋ (號)', speak: '號' }
-          ],
-          '和': [
-            { label: 'ㄏㄢˋ (汗)', speak: '汗' },
-            { label: 'ㄏㄜˊ (河)', speak: '河' }
-          ],
-          '長': [
-            { label: 'ㄔㄤˊ (常)', speak: '常' },
-            { label: 'ㄓㄤˇ (掌)', speak: '掌' }
-          ],
-          '樂': [
-            { label: 'ㄌㄜˋ (樂)', speak: '樂' },
-            { label: 'ㄩㄝˋ (月)', speak: '月' }
-          ],
-          '重': [
-            { label: 'ㄓㄨㄥˋ (眾)', speak: '眾' },
-            { label: 'ㄔㄨㄥˊ (蟲)', speak: '蟲' }
-          ],
-          '行': [
-            { label: 'ㄒㄧㄥˊ (形)', speak: '形' },
-            { label: 'ㄏㄤˊ (航)', speak: '航' }
-          ],
-          '只': [
-            { label: 'ㄓˇ (紙)', speak: '紙' },
-            { label: 'ㄓ (枝)', speak: '枝' }
-          ],
-          '都': [
-            { label: 'ㄉㄡ (兜)', speak: '兜' },
-            { label: 'ㄉㄨ (嘟)', speak: '嘟' }
-          ],
-          '中': [
-            { label: 'ㄓㄨㄥ (鐘)', speak: '鐘' },
-            { label: 'ㄓㄨㄥˋ (眾)', speak: '眾' }
-          ],
-          '數': [
-            { label: 'ㄕㄨˋ (樹)', speak: '樹' },
-            { label: 'ㄕㄨˇ (暑)', speak: '暑' }
-          ],
-          '教': [
-            { label: 'ㄐㄧㄠ (交)', speak: '交' },
-            { label: 'ㄐㄧㄠˋ (叫)', speak: '叫' }
-          ],
-          '還': [
-            { label: 'ㄏㄞˊ (孩)', speak: '孩' },
-            { label: 'ㄏㄨㄢˊ (環)', speak: '環' }
-          ],
-          '分': [
-            { label: 'ㄈㄣ (芬)', speak: '芬' },
-            { label: 'ㄈㄣˋ (份)', speak: '份' }
-          ],
-          '地': [
-            { label: 'ㄉㄧˋ (弟)', speak: '弟' },
-            { label: 'ㄉㄜ˙ (得)', speak: '得' }
-          ],
-          '得': [
-            { label: 'ㄉㄜˊ (德)', speak: '德' },
-            { label: 'ㄉㄟˇ (得)', speak: '得' },
-            { label: 'ㄉㄜ˙ (的)', speak: '的' }
-          ]
-        };
-    
-        const FISH_PALETTES = [
-          { body: '#fb7185', fin: '#e11d48', belly: '#ffe4e6' }, // coral pink
-          { body: '#fbbf24', fin: '#d97706', belly: '#fef3c7' }, // sunny gold
-          { body: '#34d399', fin: '#059669', belly: '#d1fae5' }, // mint green
-          { body: '#a78bfa', fin: '#7c3aed', belly: '#ede9fe' }, // lavender
-          { body: '#fb923c', fin: '#ea580c', belly: '#ffedd5' }, // tangerine
-          { body: '#f472b6', fin: '#db2777', belly: '#fce7f3' }, // rose
-          { body: '#60a5fa', fin: '#2563eb', belly: '#dbeafe' }  // sky blue
-        ];
+    const POLYPHONE_MAP = {
+      '的': [
+        { label: 'ㄉㄜ˙ (得)', speak: '得' },
+        { label: 'ㄉㄧˋ (弟)', speak: '弟' },
+        { label: 'ㄉㄧˊ (敵)', speak: '敵' }
+      ],
+      '著': [
+        { label: 'ㄓㄜ˙ (這)', speak: '這' },
+        { label: 'ㄓㄠˊ (找)', speak: '找' },
+        { label: 'ㄓㄨˋ (住)', speak: '住' }
+      ],
+      '好': [
+        { label: 'ㄏㄠˇ (好)', speak: '好' },
+        { label: 'ㄏㄠˋ (號)', speak: '號' }
+      ],
+      '和': [
+        { label: 'ㄏㄢˋ (汗)', speak: '汗' },
+        { label: 'ㄏㄜˊ (河)', speak: '河' }
+      ],
+      '長': [
+        { label: 'ㄔㄤˊ (常)', speak: '常' },
+        { label: 'ㄓㄤˇ (掌)', speak: '掌' }
+      ],
+      '樂': [
+        { label: 'ㄌㄜˋ (樂)', speak: '樂' },
+        { label: 'ㄩㄝˋ (月)', speak: '月' }
+      ],
+      '重': [
+        { label: 'ㄓㄨㄥˋ (眾)', speak: '眾' },
+        { label: 'ㄔㄨㄥˊ (蟲)', speak: '蟲' }
+      ],
+      '行': [
+        { label: 'ㄒㄧㄥˊ (形)', speak: '形' },
+        { label: 'ㄏㄤˊ (航)', speak: '航' }
+      ],
+      '只': [
+        { label: 'ㄓˇ (紙)', speak: '紙' },
+        { label: 'ㄓ (枝)', speak: '枝' }
+      ],
+      '都': [
+        { label: 'ㄉㄡ (兜)', speak: '兜' },
+        { label: 'ㄉㄨ (嘟)', speak: '嘟' }
+      ],
+      '中': [
+        { label: 'ㄓㄨㄥ (鐘)', speak: '鐘' },
+        { label: 'ㄓㄨㄥˋ (眾)', speak: '眾' }
+      ],
+      '數': [
+        { label: 'ㄕㄨˋ (樹)', speak: '樹' },
+        { label: 'ㄕㄨˇ (暑)', speak: '暑' }
+      ],
+      '教': [
+        { label: 'ㄐㄧㄠ (交)', speak: '交' },
+        { label: 'ㄐㄧㄠˋ (叫)', speak: '叫' }
+      ],
+      '還': [
+        { label: 'ㄏㄞˊ (孩)', speak: '孩' },
+        { label: 'ㄏㄨㄢˊ (環)', speak: '環' }
+      ],
+      '分': [
+        { label: 'ㄈㄣ (芬)', speak: '芬' },
+        { label: 'ㄈㄣˋ (份)', speak: '份' }
+      ],
+      '地': [
+        { label: 'ㄉㄧˋ (弟)', speak: '弟' },
+        { label: 'ㄉㄜ˙ (得)', speak: '得' }
+      ],
+      '得': [
+        { label: 'ㄉㄜˊ (德)', speak: '德' },
+        { label: 'ㄉㄟˇ (得)', speak: '得' },
+        { label: 'ㄉㄜ˙ (的)', speak: '的' }
+      ]
+    };
+
+    const FISH_PALETTES = [
+      { body: '#fb7185', fin: '#e11d48', belly: '#ffe4e6' }, // coral pink
+      { body: '#fbbf24', fin: '#d97706', belly: '#fef3c7' }, // sunny gold
+      { body: '#34d399', fin: '#059669', belly: '#d1fae5' }, // mint green
+      { body: '#a78bfa', fin: '#7c3aed', belly: '#ede9fe' }, // lavender
+      { body: '#fb923c', fin: '#ea580c', belly: '#ffedd5' }, // tangerine
+      { body: '#f472b6', fin: '#db2777', belly: '#fce7f3' }, // rose
+      { body: '#60a5fa', fin: '#2563eb', belly: '#dbeafe' }  // sky blue
+    ];
+
+
+    // Lesson data embedded from 生字庫_115_康軒_1上.csv for offline use.
+    const LESSON_DATA = {
+      L00: { label: '0', name: '第0課', chars: '一二三四五六七八九十' },
+      L01: { label: '1', name: '第1課', chars: '拍手左右你他也上下' },
+      L02: { label: '2', name: '第2課', chars: '這是誰的我分好了啊多個' },
+      L03: { label: '3', name: '第3課', chars: '秋千和玩陪高山到大海朋友們起' },
+      L04: { label: '4', name: '第4課', chars: '子小課兩人拉看找隻青蛙開心' },
+      L05: { label: '5', name: '第5課', chars: '比門裡外有什麼不同早晚王主又' },
+      L06: { label: '6', name: '第6課', chars: '路長白花紅走在向說朵從頭那' }
+    };
 
     const state = {
-      items: [],             // Complete bank: { key, type, text, speakText, audioUrl }
-      queue: [],             // Current round questions
-      currentOptions: [],    // Up to six visible options for this question
+      items: [],
+      customMap: {},
+      selectedLesson: 'L01',
+      queue: [],
       currentIdx: 0,
       stars: 0,
       soundOn: true,
       speechRate: 0.88,
-      wrongSet: new Set(),   // Item keys answered incorrectly at least once
+      wrongSet: new Set(),
       currentHadWrong: false,
-      caughtItems: [],
+      caughtIds: new Set(),
       locked: false,
-      customMap: {},         // item key -> { speakText, audioUrl }
       twVoice: null,
       audioCtx: null,
       mediaRecorder: null,
       recordingKey: null,
-      currentAudio: null,
-      speechTimer: null
+      speechTimer: null,
+      activeAudio: null,
+      speechSeq: 0,
+      roundSeq: 0
     };
 
     const setupModal = document.getElementById('setupModal');
     const doneModal = document.getElementById('doneModal');
     const charInput = document.getElementById('charInput');
     const wordInput = document.getElementById('wordInput');
-    const setupSummary = document.getElementById('setupSummary');
-    const inputValidation = document.getElementById('inputValidation');
-    const charConfigList = document.getElementById('charConfigList');
-    const charCountLabel = document.getElementById('charCountLabel');
+    const itemConfigList = document.getElementById('itemConfigList');
+    const itemCountLabel = document.getElementById('itemCountLabel');
+    const inputSummary = document.getElementById('inputSummary');
+    const lessonPreview = document.getElementById('lessonPreview');
+    const replaceLessonBtn = document.getElementById('replaceLessonBtn');
+    const mergeLessonBtn = document.getElementById('mergeLessonBtn');
     const rateSelect = document.getElementById('rateSelect');
     const voiceStatus = document.getElementById('voiceStatus');
     const startGameBtn = document.getElementById('startGameBtn');
-    const clearInputBtn = document.getElementById('clearInputBtn');
+    const clearCharBtn = document.getElementById('clearCharBtn');
+    const clearWordBtn = document.getElementById('clearWordBtn');
     const openSetupBtn = document.getElementById('openSetupBtn');
     const soundToggleBtn = document.getElementById('soundToggleBtn');
     const speakerBtn = document.getElementById('speakerBtn');
@@ -1220,6 +1263,67 @@
     const replayAllBtn = document.getElementById('replayAllBtn');
     const changeCharsBtn = document.getElementById('changeCharsBtn');
 
+    function itemKey(type, text) {
+      return `${type}:${text}`;
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[ch]);
+    }
+
+    function ensureConfig(base) {
+      const key = itemKey(base.type, base.text);
+      if (!state.customMap[key]) {
+        state.customMap[key] = { speakText: base.text, audioUrl: null };
+      }
+      return state.customMap[key];
+    }
+
+    function parseChars(raw) {
+      const result = [];
+      const seen = new Set();
+      Array.from((raw || '').normalize('NFKC')).forEach(ch => {
+        if (!/[\u3400-\u9fff\uf900-\ufaff]/u.test(ch) || seen.has(ch)) return;
+        seen.add(ch);
+        result.push(ch);
+      });
+      return result;
+    }
+
+    function parseWords(raw) {
+      const result = [];
+      const seen = new Set();
+      (raw || '')
+        .normalize('NFKC')
+        .split(/[\s、，,；;|]+/u)
+        .map(token => token.replace(/[。！？!?…「」『』（）()\[\]【】《》〈〉]/gu, '').trim())
+        .filter(Boolean)
+        .forEach(word => {
+          if (seen.has(word)) return;
+          seen.add(word);
+          result.push(word);
+        });
+      return result;
+    }
+
+    function buildInputBases() {
+      const charBases = parseChars(charInput.value).map(text => ({ type: 'char', text }));
+      const wordBases = parseWords(wordInput.value).map(text => ({ type: 'word', text }));
+      [...charBases, ...wordBases].forEach(ensureConfig);
+      return [...charBases, ...wordBases];
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function ensureAudioCtx() {
       if (!state.audioCtx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1236,24 +1340,18 @@
       const ctx = state.audioCtx;
       if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = type === 'correct'
-        ? [523.25, 659.25, 783.99, 1046.5]
-        : type === 'win'
-          ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
-          : null;
-
+      const notes = type === 'correct' ? [523.25, 659.25, 783.99, 1046.5]
+        : type === 'win' ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : null;
       if (notes) {
         notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = type === 'correct' ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * (type === 'correct' ? 0.07 : 0.09));
-          gain.gain.setValueAtTime(0.18, now + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.08);
-          osc.stop(now + i * 0.09 + 0.36);
+          osc.frequency.setValueAtTime(freq, now + i * (type === 'win' ? 0.09 : 0.07));
+          gain.gain.setValueAtTime(0.18, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.3);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.32);
         });
       } else {
         const osc = ctx.createOscillator();
@@ -1263,10 +1361,8 @@
         osc.frequency.exponentialRampToValueAtTime(160, now + 0.22);
         gain.gain.setValueAtTime(0.16, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.25);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.25);
       }
     }
 
@@ -1280,11 +1376,8 @@
                  voices.find(v => v.lang.toLowerCase().startsWith('zh-hant')) ||
                  voices.find(v => v.lang.toLowerCase().startsWith('zh'));
       state.twVoice = tw || null;
-      voiceStatus.textContent = tw
-        ? `已連線語音：${tw.name}`
-        : voices.length > 0
-          ? '將使用預設中文語音（可搭配錄音更精準）'
-          : '正在等待瀏覽器載入語音…';
+      voiceStatus.textContent = tw ? `已連線語音：${tw.name}` :
+        (voices.length ? '將使用預設中文語音（可搭配錄音更精準）' : '等待國語語音載入中...');
     }
 
     if ('speechSynthesis' in window) {
@@ -1292,15 +1385,16 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    function stopQuestionAudio() {
+    function stopSpeech() {
+      state.speechSeq += 1;
       if (state.speechTimer) {
         clearTimeout(state.speechTimer);
         state.speechTimer = null;
       }
-      if (state.currentAudio) {
-        state.currentAudio.pause();
-        state.currentAudio.currentTime = 0;
-        state.currentAudio = null;
+      if (state.activeAudio) {
+        state.activeAudio.pause();
+        state.activeAudio.currentTime = 0;
+        state.activeAudio = null;
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       speakerWrap.classList.remove('playing');
@@ -1308,16 +1402,17 @@
 
     function speakItem(item) {
       if (!item) return;
-      stopQuestionAudio();
+      stopSpeech();
+      const seq = state.speechSeq;
       speakerWrap.classList.add('playing');
+      const finish = () => {
+        if (seq !== state.speechSeq) return;
+        speakerWrap.classList.remove('playing');
+      };
 
       if (item.audioUrl) {
         const audio = new Audio(item.audioUrl);
-        state.currentAudio = audio;
-        const finish = () => {
-          if (state.currentAudio === audio) state.currentAudio = null;
-          speakerWrap.classList.remove('playing');
-        };
+        state.activeAudio = audio;
         audio.onended = finish;
         audio.onerror = finish;
         audio.play().catch(finish);
@@ -1325,125 +1420,74 @@
       }
 
       if (!('speechSynthesis' in window)) {
-        speakerWrap.classList.remove('playing');
-        setFeedback('wrong', '此瀏覽器無法播放語音，請回設定頁使用錄音功能。');
+        finish();
         return;
       }
 
       const textToSpeak = (item.speakText || item.text || '').trim();
-      // Chrome / Edge 在 cancel() 後立即 speak() 可能卡住，保留短暫緩衝。
       state.speechTimer = setTimeout(() => {
-        state.speechTimer = null;
+        if (seq !== state.speechSeq) return;
         const utter = new SpeechSynthesisUtterance(textToSpeak);
         utter.lang = 'zh-TW';
         if (state.twVoice) utter.voice = state.twVoice;
         utter.rate = state.speechRate;
         utter.pitch = 1.05;
-        utter.onend = () => speakerWrap.classList.remove('playing');
-        utter.onerror = (event) => {
-          if (event.error !== 'canceled' && event.error !== 'interrupted') {
-            console.warn('Speech synthesis error:', event.error);
-          }
-          speakerWrap.classList.remove('playing');
-        };
+        utter.onend = finish;
+        utter.onerror = finish;
         window.speechSynthesis.speak(utter);
       }, 120);
     }
 
-    function unique(values) {
-      return [...new Set(values)];
-    }
-
-    function parseChars(raw) {
-      const chars = Array.from(raw || '').filter(ch =>
-        /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3105-\u3129]/.test(ch)
-      );
-      return unique(chars);
-    }
-
-    function parseWords(raw) {
-      return unique((raw || '')
-        .split(/[\s,，、;；]+/)
-        .map(word => word.replace(/^[。！？：:「」『』（）()【】《》]+|[。！？：:「」『』（）()【】《》]+$/g, '').trim())
-        .filter(Boolean));
-    }
-
-    function itemKey(type, text) {
-      return `${type}:${text}`;
-    }
-
-    function ensureConfig(type, text) {
-      const key = itemKey(type, text);
-      if (!state.customMap[key]) {
-        state.customMap[key] = { speakText: text, audioUrl: null };
-      }
-      return state.customMap[key];
-    }
-
-    function getInputItems() {
-      const chars = parseChars(charInput.value).map(text => ({ type: 'char', text }));
-      const words = parseWords(wordInput.value).map(text => ({ type: 'word', text }));
-      return [...chars, ...words].map(({ type, text }) => {
-        const key = itemKey(type, text);
-        const cfg = ensureConfig(type, text);
-        return { key, id: key, type, text, speakText: cfg.speakText || text, audioUrl: cfg.audioUrl || null };
-      });
-    }
-
     function renderConfigList() {
-      const items = getInputItems();
-      const charCount = items.filter(item => item.type === 'char').length;
-      const wordCount = items.filter(item => item.type === 'word').length;
-      setupSummary.textContent = `單字 ${charCount} 個｜詞語 ${wordCount} 個｜共 ${items.length} 題`;
-      charCountLabel.textContent = `共 ${items.length} 題`;
-      startGameBtn.disabled = items.length === 0;
-      inputValidation.textContent = items.length === 0 ? '請至少輸入一個單字或詞語' : '';
-      charConfigList.innerHTML = '';
+      const bases = buildInputBases();
+      const charCount = bases.filter(x => x.type === 'char').length;
+      const wordCount = bases.length - charCount;
+      inputSummary.textContent = `單字 ${charCount} 個｜詞語 ${wordCount} 個｜共 ${bases.length} 題`;
+      itemCountLabel.textContent = `共 ${bases.length} 題`;
+      startGameBtn.disabled = bases.length === 0;
+      itemConfigList.innerHTML = '';
 
-      if (items.length === 0) {
-        charConfigList.innerHTML = '<div style="font-size:13px; color:#94a3b8; text-align:center; padding:12px;">輸入單字或詞語後，這裡會自動產生發音設定。</div>';
+      if (bases.length === 0) {
+        itemConfigList.innerHTML = '<div style="font-size:13px; color:#94a3b8; text-align:center; padding:12px;">請至少輸入一個單字或詞語喔！</div>';
         return;
       }
 
-      items.forEach(item => {
-        const cfg = state.customMap[item.key];
+      bases.forEach(base => {
+        const key = itemKey(base.type, base.text);
+        const cfg = ensureConfig(base);
         const row = document.createElement('div');
         row.className = 'char-config-item';
 
         const glyph = document.createElement('span');
-        glyph.className = 'cfg-glyph';
-        glyph.textContent = item.text;
-        glyph.title = item.text;
+        glyph.className = 'cfg-glyph' + (base.type === 'word' ? ' word-glyph' : '');
+        glyph.textContent = base.text;
         row.appendChild(glyph);
 
-        const typeBadge = document.createElement('span');
-        typeBadge.className = 'cfg-type';
-        typeBadge.textContent = item.type === 'char' ? '單字' : '詞語';
-        row.appendChild(typeBadge);
+        const typeChip = document.createElement('span');
+        typeChip.className = 'type-chip';
+        typeChip.textContent = base.type === 'char' ? '單字' : '詞語';
+        row.appendChild(typeChip);
 
         const label = document.createElement('span');
-        label.style.fontSize = '12px';
-        label.style.color = '#64748b';
+        label.style.cssText = 'font-size:12px;color:#64748b;';
         label.textContent = '代唸：';
         row.appendChild(label);
 
         const homoInput = document.createElement('input');
         homoInput.type = 'text';
         homoInput.className = 'cfg-homophone';
-        homoInput.value = cfg.speakText === item.text ? '' : cfg.speakText;
-        homoInput.placeholder = `預設唸「${item.text}」`;
+        homoInput.value = cfg.speakText === base.text ? '' : cfg.speakText;
+        homoInput.placeholder = `預設唸「${base.text}」`;
         homoInput.addEventListener('input', () => {
-          cfg.speakText = homoInput.value.trim() || item.text;
-          row.querySelectorAll('.poly-pill').forEach(pill => {
-            pill.classList.toggle('active', pill.dataset.speak === cfg.speakText);
-          });
+          cfg.speakText = homoInput.value.trim() || base.text;
+          row.querySelectorAll('.poly-pill').forEach(p => p.classList.toggle('active', p.dataset.speak === cfg.speakText));
         });
         row.appendChild(homoInput);
 
-        if (item.type === 'char' && POLYPHONE_MAP[item.text]) {
+        if (base.type === 'char' && POLYPHONE_MAP[base.text]) {
           const pills = document.createElement('div');
           pills.className = 'cfg-poly-pills';
-          POLYPHONE_MAP[item.text].forEach(opt => {
+          POLYPHONE_MAP[base.text].forEach(opt => {
             const pill = document.createElement('button');
             pill.type = 'button';
             pill.className = 'poly-pill' + (cfg.speakText === opt.speak ? ' active' : '');
@@ -1451,10 +1495,10 @@
             pill.dataset.speak = opt.speak;
             pill.addEventListener('click', () => {
               cfg.speakText = opt.speak;
-              homoInput.value = opt.speak === item.text ? '' : opt.speak;
+              homoInput.value = opt.speak === base.text ? '' : opt.speak;
               pills.querySelectorAll('.poly-pill').forEach(p => p.classList.remove('active'));
               pill.classList.add('active');
-              speakItem({ ...item, speakText: cfg.speakText, audioUrl: cfg.audioUrl });
+              speakItem({ ...base, ...cfg, key });
             });
             pills.appendChild(pill);
           });
@@ -1463,52 +1507,48 @@
 
         const actions = document.createElement('div');
         actions.className = 'cfg-actions';
-
         const testBtn = document.createElement('button');
         testBtn.type = 'button';
         testBtn.className = 'mini-btn';
         testBtn.textContent = '🔊 試聽';
-        testBtn.addEventListener('click', () => {
-          speakItem({ ...item, speakText: cfg.speakText, audioUrl: cfg.audioUrl });
-        });
+        testBtn.addEventListener('click', () => speakItem({ ...base, ...cfg, key }));
         actions.appendChild(testBtn);
 
         const recBtn = document.createElement('button');
         recBtn.type = 'button';
         recBtn.className = 'mini-btn' + (cfg.audioUrl ? ' has-rec' : '');
-        recBtn.textContent = cfg.audioUrl ? '🎙️ 已錄音（重錄）' : '🎙️ 錄音';
-        recBtn.addEventListener('click', () => toggleRecordForItem(item.key, recBtn));
+        recBtn.textContent = cfg.audioUrl ? '🎙️ 已錄音(重錄)' : '🎙️ 錄音';
+        recBtn.addEventListener('click', () => toggleRecordForItem(base, recBtn));
         actions.appendChild(recBtn);
 
         if (cfg.audioUrl) {
-          const delRecBtn = document.createElement('button');
-          delRecBtn.type = 'button';
-          delRecBtn.className = 'mini-btn';
-          delRecBtn.textContent = '✕';
-          delRecBtn.title = '刪除錄音，改回語音合成';
-          delRecBtn.addEventListener('click', () => {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'mini-btn';
+          delBtn.textContent = '✕';
+          delBtn.title = '刪除錄音，改回語音合成';
+          delBtn.addEventListener('click', () => {
             URL.revokeObjectURL(cfg.audioUrl);
             cfg.audioUrl = null;
             renderConfigList();
           });
-          actions.appendChild(delRecBtn);
+          actions.appendChild(delBtn);
         }
-
         row.appendChild(actions);
-        charConfigList.appendChild(row);
+        itemConfigList.appendChild(row);
       });
     }
 
-    async function toggleRecordForItem(key, btnEl) {
+    async function toggleRecordForItem(base, btnEl) {
       if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
         state.mediaRecorder.stop();
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        inputValidation.textContent = '此裝置不支援麥克風錄音，請使用同音代唸功能';
+        setFeedback('wrong', '此裝置不支援麥克風錄音，請使用同音代唸功能');
         return;
       }
-
+      const key = itemKey(base.type, base.text);
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const chunks = [];
@@ -1517,109 +1557,110 @@
         state.recordingKey = key;
         btnEl.classList.add('recording');
         btnEl.textContent = '⏹️ 停止（錄音中）';
-
-        recorder.ondataavailable = event => {
-          if (event.data.size > 0) chunks.push(event.data);
-        };
+        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
         recorder.onstop = () => {
-          stream.getTracks().forEach(track => track.stop());
-          const cfg = state.customMap[key];
+          stream.getTracks().forEach(t => t.stop());
+          const cfg = ensureConfig(base);
           if (cfg.audioUrl) URL.revokeObjectURL(cfg.audioUrl);
-          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-          cfg.audioUrl = URL.createObjectURL(blob);
+          cfg.audioUrl = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
           state.recordingKey = null;
           state.mediaRecorder = null;
           renderConfigList();
         };
         recorder.start();
-        // 詞語可能較長，最長保留 6 秒。
-        setTimeout(() => {
-          if (recorder.state === 'recording') recorder.stop();
-        }, 6000);
-      } catch (error) {
+        setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 3000);
+      } catch (err) {
         btnEl.classList.remove('recording');
         btnEl.textContent = '🎙️ 無法存取麥克風';
-        inputValidation.textContent = '無法使用麥克風，請檢查瀏覽器權限。';
       }
     }
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function selectLesson(code) {
+      if (!LESSON_DATA[code]) return;
+      state.selectedLesson = code;
+      document.querySelectorAll('.lesson-circle').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lesson === code));
+      });
+      const lesson = LESSON_DATA[code];
+      lessonPreview.textContent = `${lesson.name}｜${Array.from(lesson.chars).length} 字：${lesson.chars}`;
+    }
+
+    function importSelectedLesson(mode) {
+      const lesson = LESSON_DATA[state.selectedLesson];
+      if (!lesson) return;
+      if (mode === 'replace') {
+        charInput.value = lesson.chars;
+      } else {
+        charInput.value = [...parseChars(charInput.value), ...parseChars(lesson.chars)]
+          .filter((ch, i, arr) => arr.indexOf(ch) === i).join('');
       }
-      return copy;
+      renderConfigList();
+      charInput.focus();
     }
 
     function initPondBubbles() {
       for (let i = 0; i < 10; i++) {
-        const bubble = document.createElement('div');
-        bubble.className = 'bubble';
+        const b = document.createElement('div');
+        b.className = 'bubble';
         const size = 10 + Math.random() * 18;
-        bubble.style.width = `${size}px`;
-        bubble.style.height = `${size}px`;
-        bubble.style.left = `${5 + Math.random() * 90}%`;
-        bubble.style.bottom = '-20px';
-        bubble.style.animationDuration = `${5 + Math.random() * 6}s`;
-        bubble.style.animationDelay = `${Math.random() * 5}s`;
-        pond.appendChild(bubble);
+        b.style.cssText = `width:${size}px;height:${size}px;left:${5 + Math.random() * 90}%;bottom:-20px;animation-duration:${5 + Math.random() * 6}s;animation-delay:${Math.random() * 5}s;`;
+        pond.appendChild(b);
       }
     }
 
-    function startRound(itemKeys = null) {
-      stopQuestionAudio();
-      const allItems = getInputItems();
-      if (allItems.length === 0) {
-        renderConfigList();
+    function startRound(customBases = null) {
+      stopSpeech();
+      const bases = customBases || buildInputBases();
+      if (!bases.length) {
         (charInput.value.trim() ? wordInput : charInput).focus();
         return;
       }
-
-      const selectedItems = itemKeys
-        ? allItems.filter(item => itemKeys.includes(item.key))
-        : allItems;
-      if (selectedItems.length === 0) return;
-
       state.speechRate = parseFloat(rateSelect.value) || 0.88;
-      state.items = allItems;
-      state.queue = shuffle(selectedItems.map(item => ({ ...item })));
+      state.roundSeq += 1;
+      state.items = bases.map((base, idx) => {
+        const cfg = ensureConfig(base);
+        const key = itemKey(base.type, base.text);
+        return { ...base, key, id: `round${state.roundSeq}_${idx}`, speakText: cfg.speakText || base.text, audioUrl: cfg.audioUrl || null };
+      });
+      state.queue = shuffle(state.items);
       state.currentIdx = 0;
       state.stars = 0;
       state.wrongSet = new Set();
       state.currentHadWrong = false;
-      state.caughtItems = [];
+      state.caughtIds = new Set();
       state.locked = false;
-
       setupModal.classList.add('hidden');
       doneModal.classList.add('hidden');
       renderBasket();
-      prepareQuestion('題目準備好了！請點一下喇叭聽聲音 🔊');
+      renderFishPool();
+      updateHeader();
+      setFeedback('neutral', '題目準備好了！請按喇叭聽聲音，再撈出正確的小魚。');
     }
 
     function updateHeader() {
       const total = state.queue.length;
-      const current = total ? Math.min(state.currentIdx + 1, total) : 0;
-      progressBadge.textContent = `第 ${current} / ${total} 題`;
+      const cur = total ? Math.min(state.currentIdx + 1, total) : 0;
+      progressBadge.textContent = `第 ${cur} / ${total} 題`;
       starBadge.textContent = `⭐ ${state.stars} 分`;
     }
 
-    function setFeedback(type, message) {
+    function setFeedback(type, msg) {
       feedbackBanner.className = `feedback-banner ${type}`;
-      feedbackBanner.textContent = message;
+      feedbackBanner.textContent = msg;
     }
 
     function renderBasket() {
       basketList.innerHTML = '';
-      if (state.caughtItems.length === 0) {
+      if (!state.caughtIds.size) {
         const span = document.createElement('span');
-        span.style.fontSize = '13px';
-        span.style.color = '#64748b';
-        span.textContent = '撈到的字詞會跳進這裡喔！';
+        span.style.cssText = 'font-size:13px;color:#64748b;';
+        span.textContent = '撈到的小魚會跳進這裡喔！';
         basketList.appendChild(span);
         return;
       }
-      state.caughtItems.forEach(item => {
+      state.caughtIds.forEach(id => {
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
         const chip = document.createElement('span');
         chip.className = 'caught-chip';
         chip.textContent = item.text;
@@ -1627,34 +1668,30 @@
       });
     }
 
-    function buildOptions(target) {
-      const byText = new Map([[target.text, target]]);
-      shuffle(state.items).forEach(item => {
-        if (byText.size < 6 && !byText.has(item.text)) byText.set(item.text, item);
-      });
-      return shuffle([...byText.values()]);
-    }
-
     function lengthClass(text) {
       const len = Array.from(text).length;
-      if (len <= 1) return 'len-1';
-      if (len === 2) return 'len-2';
-      if (len === 3) return 'len-3';
-      if (len === 4) return 'len-4';
-      return 'len-long';
+      return len <= 1 ? 'len-1' : len === 2 ? 'len-2' : len === 3 ? 'len-3' : len === 4 ? 'len-4' : 'len-long';
+    }
+
+    function currentChoices() {
+      const target = state.queue[state.currentIdx];
+      if (!target) return [];
+      const distractors = shuffle(state.items.filter(x => x.id !== target.id && x.text !== target.text)).slice(0, 5);
+      return shuffle([target, ...distractors]);
     }
 
     function renderFishPool() {
       fishPool.innerHTML = '';
-      state.currentOptions.forEach((item, index) => {
-        const palette = FISH_PALETTES[index % FISH_PALETTES.length];
+      currentChoices().forEach((item, idx) => {
+        const palette = FISH_PALETTES[idx % FISH_PALETTES.length];
         const lenClass = lengthClass(item.text);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `fish-card ${lenClass}`;
-        btn.setAttribute('aria-label', `選擇 ${item.text}`);
+        btn.dataset.id = item.id;
+        btn.setAttribute('aria-label', `選擇${item.type === 'char' ? '單字' : '詞語'} ${item.text}`);
         btn.innerHTML = `
-          <svg class="fish-svg" viewBox="0 0 140 110" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="fish-svg" viewBox="0 0 140 110" aria-hidden="true">
             <path d="M102,55 L134,26 C138,44 138,66 134,84 Z" fill="${palette.fin}" />
             <path d="M46,24 C58,6 82,8 92,26 Z" fill="${palette.fin}" />
             <path d="M56,86 C64,100 80,98 86,84 Z" fill="${palette.fin}" />
@@ -1664,37 +1701,17 @@
             <circle cx="22.5" cy="44" r="3" fill="#0f172a" />
             <path d="M16,60 Q22,66 28,61" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
           </svg>
-          <span class="fish-char ${lenClass}">${escapeHtml(item.text)}</span>
-        `;
+          <span class="fish-char ${lenClass}">${escapeHtml(item.text)}</span>`;
         btn.addEventListener('click', () => handleFishClick(item, btn));
         fishPool.appendChild(btn);
       });
     }
 
-    function escapeHtml(text) {
-      return text.replace(/[&<>'"]/g, char => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-      })[char]);
-    }
-
-    function prepareQuestion(message) {
-      stopQuestionAudio();
-      const target = state.queue[state.currentIdx];
-      if (!target) return;
-      state.currentOptions = buildOptions(target);
-      state.locked = false;
-      renderFishPool();
-      updateHeader();
-      setFeedback('neutral', message);
-    }
-
     function triggerNetAt(fishEl) {
       const pondRect = pond.getBoundingClientRect();
       const fishRect = fishEl.getBoundingClientRect();
-      const centerX = fishRect.left - pondRect.left + fishRect.width / 2;
-      const centerY = fishRect.top - pondRect.top + fishRect.height / 2;
-      netOverlay.style.left = `${centerX}px`;
-      netOverlay.style.top = `${centerY}px`;
+      netOverlay.style.left = `${fishRect.left - pondRect.left + fishRect.width / 2}px`;
+      netOverlay.style.top = `${fishRect.top - pondRect.top + fishRect.height / 2}px`;
       netOverlay.classList.remove('scoop');
       void netOverlay.offsetWidth;
       netOverlay.classList.add('scoop');
@@ -1707,25 +1724,25 @@
       ensureAudioCtx();
       triggerNetAt(btnEl);
 
-      // 以顯示文字判定，避免單字欄與詞語欄偶有相同內容時出現兩個相同答案。
-      if (item.text === target.text) {
+      if (item.id === target.id) {
         state.locked = true;
-        stopQuestionAudio();
         playSfx('correct');
         if (!state.currentHadWrong) state.stars += 1;
-        state.caughtItems.push(target);
+        state.caughtIds.add(target.id);
         btnEl.classList.add('caught-anim');
         setFeedback('correct', `太棒了！成功撈到「${target.text}」！`);
         renderBasket();
         updateHeader();
-
         setTimeout(() => {
           state.currentIdx += 1;
           state.currentHadWrong = false;
+          state.locked = false;
           if (state.currentIdx >= state.queue.length) {
             showDoneModal();
           } else {
-            prepareQuestion('下一題準備好了！請點一下喇叭聽聲音 🔊');
+            renderFishPool();
+            updateHeader();
+            setFeedback('neutral', '下一題準備好了！請按喇叭聽聲音。');
           }
         }, 650);
       } else {
@@ -1735,28 +1752,25 @@
         btnEl.classList.remove('wrong-shake');
         void btnEl.offsetWidth;
         btnEl.classList.add('wrong-shake');
-        setFeedback('wrong', `這隻是「${item.text}」喔，再點喇叭聽一次找找看！`);
+        setFeedback('wrong', `這隻是「${item.text}」喔，再按喇叭聽一次找找看！`);
       }
     }
 
     function showDoneModal() {
-      stopQuestionAudio();
+      stopSpeech();
       playSfx('win');
       const total = state.queue.length;
       statTotal.textContent = total;
       statFirstTry.textContent = total - state.wrongSet.size;
       reviewChips.innerHTML = '';
-
-      if (state.wrongSet.size > 0) {
+      if (state.wrongSet.size) {
         reviewSection.style.display = 'block';
         retryWrongBtn.style.display = 'inline-flex';
-        state.wrongSet.forEach(key => {
-          const item = state.queue.find(question => question.key === key) || state.items.find(question => question.key === key);
-          if (!item) return;
-          const chip = document.createElement('span');
-          chip.className = 'review-chip';
-          chip.textContent = item.text;
-          reviewChips.appendChild(chip);
+        state.items.filter(x => state.wrongSet.has(x.key)).forEach(item => {
+          const span = document.createElement('span');
+          span.className = 'review-chip';
+          span.textContent = item.text;
+          reviewChips.appendChild(span);
         });
       } else {
         reviewSection.style.display = 'none';
@@ -1765,67 +1779,39 @@
       doneModal.classList.remove('hidden');
     }
 
-    function onInputsChanged() {
-      renderConfigList();
-    }
-
-    charInput.addEventListener('input', onInputsChanged);
-    wordInput.addEventListener('input', onInputsChanged);
-
-    clearInputBtn.addEventListener('click', () => {
-      charInput.value = '';
-      wordInput.value = '';
-      renderConfigList();
-      charInput.focus();
-    });
-
-    document.querySelectorAll('.preset-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        charInput.value = chip.dataset.chars || '';
-        wordInput.value = chip.dataset.words || '';
-        renderConfigList();
-      });
-    });
-
-    startGameBtn.addEventListener('click', () => {
-      ensureAudioCtx();
-      startRound();
-    });
-
-    openSetupBtn.addEventListener('click', () => {
-      stopQuestionAudio();
-      renderConfigList();
-      setupModal.classList.remove('hidden');
-    });
-
+    charInput.addEventListener('input', renderConfigList);
+    wordInput.addEventListener('input', renderConfigList);
+    clearCharBtn.addEventListener('click', () => { charInput.value = ''; renderConfigList(); charInput.focus(); });
+    clearWordBtn.addEventListener('click', () => { wordInput.value = ''; renderConfigList(); wordInput.focus(); });
+    document.querySelectorAll('.lesson-circle').forEach(btn => btn.addEventListener('click', () => selectLesson(btn.dataset.lesson)));
+    replaceLessonBtn.addEventListener('click', () => importSelectedLesson('replace'));
+    mergeLessonBtn.addEventListener('click', () => importSelectedLesson('merge'));
+    startGameBtn.addEventListener('click', () => { ensureAudioCtx(); startRound(); });
+    openSetupBtn.addEventListener('click', () => { stopSpeech(); renderConfigList(); setupModal.classList.remove('hidden'); });
     soundToggleBtn.addEventListener('click', () => {
       state.soundOn = !state.soundOn;
       soundToggleBtn.textContent = state.soundOn ? '🔊 音效：開' : '🔇 音效：關';
     });
-
     speakerBtn.addEventListener('click', () => {
       ensureAudioCtx();
       const target = state.queue[state.currentIdx];
       if (target) speakItem(target);
     });
-
-    replayAllBtn.addEventListener('click', () => startRound());
-
+    replayAllBtn.addEventListener('click', () => startRound(state.items.map(x => ({ type: x.type, text: x.text }))));
     retryWrongBtn.addEventListener('click', () => {
-      const wrongKeys = [...state.wrongSet];
-      if (wrongKeys.length > 0) startRound(wrongKeys);
+      const bases = state.items.filter(x => state.wrongSet.has(x.key)).map(x => ({ type: x.type, text: x.text }));
+      if (bases.length) startRound(bases);
     });
-
     changeCharsBtn.addEventListener('click', () => {
-      stopQuestionAudio();
       doneModal.classList.add('hidden');
       renderConfigList();
       setupModal.classList.remove('hidden');
     });
 
     initPondBubbles();
+    selectLesson('L01');
     renderConfigList();
 
-  </script>
+    </script>
 </body>
 </html>
