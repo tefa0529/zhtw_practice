@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小一聽音撈魚：字詞辨識</title>
+  <style>
+    :root {
+      --bg-sky: #e0f4ff;
+      --bg-pond-top: #7dd3fc;
+      --bg-pond-mid: #38bdf8;
+      --bg-pond-bot: #0284c7;
+      --card-bg: #ffffff;
+      --primary: #0ea5e9;
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-kai: "BiauKai", "DFKai-SB", "標楷體", "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #bae6fd;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid #7dd3fc;
+    }
+
+    .btn-outline:hover {
+      background: #e0f2fe;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 13px;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-badge {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 8px rgba(3, 105, 161, 0.25);
+    }
+
+    .star-badge {
+      background: #fef3c7;
+      color: #b45309;
+      border: 2px solid #fcd34d;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 16px 20px;
+      gap: 14px;
+    }
+
+    /* Speaker Card */
+    .speaker-zone {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.14);
+      border: 3px solid #e0f2fe;
+      position: relative;
+      text-align: center;
+    }
+
+    .speaker-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .speaker-btn {
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .speaker-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .speaker-btn:active {
+      transform: scale(0.94);
+    }
+
+    .speaker-ring {
+      position: absolute;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .speaker-btn-wrap.playing .speaker-ring {
+      animation: ripple 1s ease-out infinite;
+    }
+
+    .speaker-btn-wrap.playing .speaker-ring.r2 {
+      animation-delay: 0.45s;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .speaker-hint {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 2px 0 0;
+    }
+
+    .feedback-banner {
+      min-height: 28px;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .feedback-banner.correct {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .feedback-banner.wrong {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback-banner.neutral {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Basket / Caught Zone */
+    .basket-bar {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px dashed #7dd3fc;
+      border-radius: 16px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      flex-wrap: wrap;
+    }
+
+    .basket-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .basket-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .caught-chip {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-family: var(--font-kai);
+      font-size: 20px;
+      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Fishing Pond */
+    .pond {
+      flex: 1;
+      min-height: 330px;
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 38%, #0284c7 100%);
+      border-radius: 28px;
+      border: 5px solid #e0f2fe;
+      box-shadow: inset 0 12px 30px rgba(255, 255, 255, 0.35), 0 12px 28px rgba(2, 132, 199, 0.25);
+      position: relative;
+      overflow: hidden;
+      padding: 24px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 20px 24px;
+    }
+
+    /* Decorative pond elements */
+    .lilypad {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-280px) scale(1.2); opacity: 0; }
+    }
+
+    /* Fish Button */
+    .fish-card {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      width: 126px;
+      height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+      animation: swimBob 3.2s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .fish-card:nth-child(even) {
+      animation-duration: 3.8s;
+      animation-delay: -1.4s;
+    }
+
+    .fish-card:nth-child(3n) {
+      animation-duration: 4.1s;
+      animation-delay: -0.7s;
+    }
+
+    @keyframes swimBob {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(1.8deg); }
+    }
+
+    .fish-card:hover {
+      transform: scale(1.1) translateY(-4px) !important;
+      z-index: 5;
+    }
+
+    .fish-card:active {
+      transform: scale(0.95) !important;
+    }
+
+    .fish-card.wrong-shake {
+      animation: fishShake 0.45s ease !important;
+    }
+
+    @keyframes fishShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-6deg); }
+      40% { transform: translateX(10px) rotate(6deg); }
+      60% { transform: translateX(-8px) rotate(-4deg); }
+      80% { transform: translateX(8px) rotate(4deg); }
+    }
+
+    .fish-card.caught-anim {
+      animation: fishCaught 0.55s ease forwards !important;
+      pointer-events: none;
+    }
+
+    @keyframes fishCaught {
+      0% { transform: scale(1.1) translateY(0); opacity: 1; }
+      40% { transform: scale(1.25) translateY(-28px) rotate(-10deg); opacity: 1; }
+      100% { transform: scale(0.3) translateY(-80px); opacity: 0; }
+    }
+
+    .fish-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 8px rgba(3, 105, 161, 0.35));
+    }
+
+    .fish-char {
+      position: absolute;
+      left: 44%;
+      top: 50%;
+      transform: translate(-50%, -52%);
+      font-family: var(--font-kai);
+      font-size: 40px;
+      font-weight: 700;
+      color: #0f172a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* Fishing Net Overlay Animation */
+    .net-overlay {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      z-index: 20;
+      transform: translate(-50%, -50%) scale(0.6) rotate(25deg);
+      opacity: 0;
+    }
+
+    .net-overlay.scoop {
+      animation: netScoop 0.5s ease-out forwards;
+    }
+
+    @keyframes netScoop {
+      0% { transform: translate(-50%, -80%) scale(0.7) rotate(35deg); opacity: 0.9; }
+      45% { transform: translate(-50%, -45%) scale(1.1) rotate(-15deg); opacity: 1; }
+      100% { transform: translate(-50%, -75%) scale(0.9) rotate(-25deg); opacity: 0; }
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      border: 3px solid #bae6fd;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .char-input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 22px;
+      font-family: var(--font-kai);
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      outline: none;
+      letter-spacing: 4px;
+    }
+
+    .char-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    .quick-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .preset-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    /* Pronunciation tuning panel */
+    .tuning-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .tuning-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tuning-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .tuning-tip {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .char-config-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .char-config-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 6px 10px;
+      flex-wrap: wrap;
+    }
+
+    .cfg-glyph {
+      font-family: var(--font-kai);
+      font-size: 22px;
+      font-weight: 700;
+      width: 34px;
+      height: 34px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cfg-homophone {
+      width: 88px;
+      padding: 5px 8px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .cfg-poly-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .poly-pill {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #fcd34d;
+      background: #fef3c7;
+      color: #92400e;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .poly-pill.active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    .cfg-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mini-btn:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .mini-btn.recording {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      animation: pulseRec 1s infinite;
+    }
+
+    .mini-btn.has-rec {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .review-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .review-chip {
+      font-family: var(--font-kai);
+      font-size: 22px;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+
+
+    /* 字詞混合版：設定表單與自適應魚卡 */
+    .setup-fields {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-block {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .field-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .field-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .field-help {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+
+    .text-entry {
+      width: 100%;
+      min-height: 66px;
+      resize: vertical;
+      padding: 10px 12px;
+      font-size: 20px;
+      line-height: 1.5;
+      font-family: var(--font-kai);
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+    }
+
+    .text-entry:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+
+    .setup-summary {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      margin: 10px 0 12px;
+    }
+
+    .input-validation {
+      min-height: 18px;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    details.tuning-box {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    details.tuning-box > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    details.tuning-box > summary::-webkit-details-marker { display: none; }
+    details.tuning-box > summary::before {
+      content: '＋';
+      color: #0284c7;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    details.tuning-box[open] > summary::before { content: '－'; }
+
+    .tuning-content {
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 14px 14px;
+    }
+
+    .cfg-glyph {
+      width: auto;
+      min-width: 42px;
+      max-width: 150px;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cfg-type {
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748b;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+
+    .cfg-homophone { width: min(150px, 34vw); }
+
+    .caught-chip {
+      width: auto;
+      min-width: 36px;
+      padding: 0 9px;
+      white-space: nowrap;
+    }
+
+    .fish-card.len-2 { width: 148px; height: 108px; }
+    .fish-card.len-3,
+    .fish-card.len-4,
+    .fish-card.len-long { width: 172px; height: 112px; }
+    .fish-char.len-2 { font-size: 32px; letter-spacing: 1px; }
+    .fish-char.len-3,
+    .fish-char.len-4 { font-size: 25px; letter-spacing: 0; }
+    .fish-char.len-long { font-size: 20px; letter-spacing: -1px; }
+
+    @media (max-width: 600px) {
+      .modal-card { padding: 18px; }
+      .fish-card.len-2 { width: 124px; height: 92px; }
+      .fish-card.len-3,
+      .fish-card.len-4,
+      .fish-card.len-long { width: 142px; height: 96px; }
+      .fish-char.len-2 { font-size: 28px; }
+      .fish-char.len-3,
+      .fish-char.len-4 { font-size: 22px; }
+      .fish-char.len-long { font-size: 18px; }
+      .cfg-actions { margin-left: 0; width: 100%; }
+    }
+
+    @media (max-width: 600px) {
+      .fish-card { width: 104px; height: 84px; }
+      .fish-char { font-size: 34px; }
+      .speaker-btn { width: 80px; height: 80px; }
+      .speaker-ring { width: 80px; height: 80px; }
+      .pond { gap: 14px 14px; padding: 18px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-left">
+      <button id="openSetupBtn" class="btn btn-outline">⚙️ 設定字詞</button>
+      <button id="soundToggleBtn" class="btn btn-outline">🔊 音效：開</button>
+    </div>
+    <div class="top-right">
+      <div id="starBadge" class="star-badge">⭐ 0 分</div>
+      <div id="progressBadge" class="progress-badge">第 0 / 0 題</div>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Speaker Zone -->
+    <section class="speaker-zone">
+      <div id="speakerWrap" class="speaker-btn-wrap">
+        <div class="speaker-ring"></div>
+        <div class="speaker-ring r2"></div>
+        <button id="speakerBtn" class="speaker-btn" aria-label="播放題目聲音">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="speakerHint" class="speaker-hint">點一下喇叭聽聲音，在下面池塘撈出正確的小魚！</p>
+      <div id="feedbackBanner" class="feedback-banner neutral">準備好了就點喇叭開始聽音吧</div>
+    </section>
+
+    <!-- Caught Basket -->
+    <div class="basket-bar">
+      <span class="basket-label">🧺 我的魚簍：</span>
+      <div id="basketList" class="basket-list">
+        <span style="font-size:13px; color:#64748b;">撈到的小魚會跳進這裡喔！</span>
+      </div>
+    </div>
+
+    <!-- Fishing Pond -->
+    <section id="pond" class="pond" aria-label="字詞撈魚池塘">
+      <!-- Decorative lilypads -->
+      <svg class="lilypad" style="top:14px; left:18px; width:58px;" viewBox="0 0 100 100">
+        <path d="M50,50 L95,35 A48,48 0 1,1 85,15 Z" fill="#4ade80" stroke="#16a34a" stroke-width="4"/>
+      </svg>
+      <svg class="lilypad" style="bottom:14px; right:20px; width:64px; transform:rotate(140deg);" viewBox="0 0 100 100">
+        <path d="M50,50 L95,35 A48,48 0 1,1 85,15 Z" fill="#4ade80" stroke="#16a34a" stroke-width="4"/>
+      </svg>
+
+      <!-- Net animation element -->
+      <svg id="netOverlay" class="net-overlay" viewBox="0 0 100 100">
+        <line x1="50" y1="60" x2="95" y2="95" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="42" cy="40" rx="30" ry="26" fill="rgba(255,255,255,0.45)" stroke="#f59e0b" stroke-width="5"/>
+        <path d="M22,30 L62,50 M26,52 L58,28 M42,16 L42,64" stroke="rgba(245,158,11,0.55)" stroke-width="2"/>
+      </svg>
+
+      <!-- Fish container -->
+      <div id="fishPool" style="display:contents;"></div>
+    </section>
+  </main>
+
+  <!-- Parent Setup Modal -->
+  <div id="setupModal" class="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <h2 id="setupTitle" class="modal-title">🐟 家長設定：今天要練習什麼？</h2>
+      <p class="modal-desc">
+        單字可連續貼上，詞語用空格分開；任一欄有內容就能開始，兩欄都有時會混合隨機出題。
+      </p>
+
+      <div class="setup-fields">
+        <section class="field-block" aria-labelledby="charFieldLabel">
+          <div class="field-head">
+            <label id="charFieldLabel" class="field-label" for="charInput">✏️ 單字</label>
+            <span class="field-help">直接連續輸入，系統會自動拆成一個一個字</span>
+          </div>
+          <textarea id="charInput" class="text-entry" rows="2" placeholder="例如：拍手你他也上下左右大小">拍手你他也上下</textarea>
+        </section>
+
+        <section class="field-block" aria-labelledby="wordFieldLabel">
+          <div class="field-head">
+            <label id="wordFieldLabel" class="field-label" for="wordInput">💬 詞語</label>
+            <span class="field-help">不同詞語請用空格、全形空格或換行分開</span>
+          </div>
+          <textarea id="wordInput" class="text-entry" rows="2" placeholder="例如：拍手 你好 上面 下面 小朋友"></textarea>
+        </section>
+      </div>
+
+      <div class="quick-presets">
+        <span style="font-size:12px; color:#64748b; font-weight:700;">快速範例：</span>
+        <button class="preset-chip" type="button" data-chars="拍手你他也上下" data-words="">只有單字</button>
+        <button class="preset-chip" type="button" data-chars="" data-words="拍手 你好 上面 下面 大家 小朋友">只有詞語</button>
+        <button class="preset-chip" type="button" data-chars="拍手你他也上下" data-words="拍手 你好 上面 下面">字詞混合</button>
+        <button class="preset-chip" type="button" data-chars="的著好和長樂" data-words="長大 音樂 和好">破音字詞</button>
+        <button id="clearInputBtn" class="btn btn-outline btn-sm" type="button">清空兩欄</button>
+      </div>
+
+      <div id="setupSummary" class="setup-summary">單字 7 個｜詞語 0 個｜共 7 題</div>
+
+      <!-- Polyphone / Pronunciation Tuning -->
+      <details id="tuningDetails" class="tuning-box">
+        <summary>
+          <span class="tuning-title">🎙️ 發音設定（需要時再調整）</span>
+          <span id="charCountLabel" style="font-size:12px; font-weight:800; color:#0284c7;">共 7 題</span>
+        </summary>
+        <div class="tuning-content">
+          <div class="tuning-tip">
+            遇到破音字或系統念錯時，可填入<b>同音代唸字／詞</b>（畫面仍顯示原題），也可以直接錄下家長聲音。一般情況不需調整。
+          </div>
+          <div id="charConfigList" class="char-config-list"></div>
+        </div>
+      </details>
+
+      <div class="speed-row">
+        <div>
+          <label for="rateSelect" style="font-weight:700;">語音速度：</label>
+          <select id="rateSelect" style="padding:4px 8px; border-radius:8px; border:1px solid #cbd5e1;">
+            <option value="0.7">慢速（清楚聽辨）</option>
+            <option value="0.88" selected>正常（標準）</option>
+            <option value="1.05">稍快</option>
+          </select>
+        </div>
+        <div id="voiceStatus" style="font-size:12px; color:#475569;">偵測國語語音中...</div>
+      </div>
+
+      <div id="inputValidation" class="input-validation" aria-live="polite"></div>
+      <div class="modal-footer">
+        <button id="startGameBtn" class="btn btn-primary" type="button" style="padding:10px 24px; font-size:16px;">
+          🎣 開始撈魚練習！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion Modal -->
+  <div id="doneModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align:center;">
+      <h2 class="modal-title" style="justify-content:center; font-size:26px;">🎉 太棒了！全部撈完囉！</h2>
+      <p class="modal-desc">每個字詞都仔細聽完並撈起來了，給你一個大大的讚！</p>
+
+      <div class="summary-stats">
+        <div class="stat-box">
+          <div id="statTotal" class="stat-num">0</div>
+          <div class="stat-lbl">練習總題數</div>
+        </div>
+        <div class="stat-box">
+          <div id="statFirstTry" class="stat-num">0</div>
+          <div class="stat-lbl">一次就撈對</div>
+        </div>
+      </div>
+
+      <div id="reviewSection" style="display:none; text-align:left; background:#fff1f2; padding:12px 14px; border-radius:14px; margin-bottom:16px;">
+        <div style="font-size:13px; font-weight:800; color:#991b1b;">💡 這次需要多想幾次的題目（建議再撈一次）：</div>
+        <div id="reviewChips" class="review-chips"></div>
+      </div>
+
+      <div class="modal-footer" style="justify-content:center; flex-wrap:wrap;">
+        <button id="retryWrongBtn" class="btn btn-accent" type="button" style="display:none;">🔁 只複習不熟的題目</button>
+        <button id="replayAllBtn" class="btn btn-primary" type="button">🔄 全部再玩一次</button>
+        <button id="changeCharsBtn" class="btn btn-outline" type="button">✏️ 換新字詞</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Common Grade-1 polyphone quick presets (char -> array of {label, speak})
+        const POLYPHONE_MAP = {
+          '的': [
+            { label: 'ㄉㄜ˙ (得)', speak: '得' },
+            { label: 'ㄉㄧˋ (弟)', speak: '弟' },
+            { label: 'ㄉㄧˊ (敵)', speak: '敵' }
+          ],
+          '著': [
+            { label: 'ㄓㄜ˙ (這)', speak: '這' },
+            { label: 'ㄓㄠˊ (找)', speak: '找' },
+            { label: 'ㄓㄨˋ (住)', speak: '住' }
+          ],
+          '好': [
+            { label: 'ㄏㄠˇ (好)', speak: '好' },
+            { label: 'ㄏㄠˋ (號)', speak: '號' }
+          ],
+          '和': [
+            { label: 'ㄏㄢˋ (汗)', speak: '汗' },
+            { label: 'ㄏㄜˊ (河)', speak: '河' }
+          ],
+          '長': [
+            { label: 'ㄔㄤˊ (常)', speak: '常' },
+            { label: 'ㄓㄤˇ (掌)', speak: '掌' }
+          ],
+          '樂': [
+            { label: 'ㄌㄜˋ (樂)', speak: '樂' },
+            { label: 'ㄩㄝˋ (月)', speak: '月' }
+          ],
+          '重': [
+            { label: 'ㄓㄨㄥˋ (眾)', speak: '眾' },
+            { label: 'ㄔㄨㄥˊ (蟲)', speak: '蟲' }
+          ],
+          '行': [
+            { label: 'ㄒㄧㄥˊ (形)', speak: '形' },
+            { label: 'ㄏㄤˊ (航)', speak: '航' }
+          ],
+          '只': [
+            { label: 'ㄓˇ (紙)', speak: '紙' },
+            { label: 'ㄓ (枝)', speak: '枝' }
+          ],
+          '都': [
+            { label: 'ㄉㄡ (兜)', speak: '兜' },
+            { label: 'ㄉㄨ (嘟)', speak: '嘟' }
+          ],
+          '中': [
+            { label: 'ㄓㄨㄥ (鐘)', speak: '鐘' },
+            { label: 'ㄓㄨㄥˋ (眾)', speak: '眾' }
+          ],
+          '數': [
+            { label: 'ㄕㄨˋ (樹)', speak: '樹' },
+            { label: 'ㄕㄨˇ (暑)', speak: '暑' }
+          ],
+          '教': [
+            { label: 'ㄐㄧㄠ (交)', speak: '交' },
+            { label: 'ㄐㄧㄠˋ (叫)', speak: '叫' }
+          ],
+          '還': [
+            { label: 'ㄏㄞˊ (孩)', speak: '孩' },
+            { label: 'ㄏㄨㄢˊ (環)', speak: '環' }
+          ],
+          '分': [
+            { label: 'ㄈㄣ (芬)', speak: '芬' },
+            { label: 'ㄈㄣˋ (份)', speak: '份' }
+          ],
+          '地': [
+            { label: 'ㄉㄧˋ (弟)', speak: '弟' },
+            { label: 'ㄉㄜ˙ (得)', speak: '得' }
+          ],
+          '得': [
+            { label: 'ㄉㄜˊ (德)', speak: '德' },
+            { label: 'ㄉㄟˇ (得)', speak: '得' },
+            { label: 'ㄉㄜ˙ (的)', speak: '的' }
+          ]
+        };
+    
+        const FISH_PALETTES = [
+          { body: '#fb7185', fin: '#e11d48', belly: '#ffe4e6' }, // coral pink
+          { body: '#fbbf24', fin: '#d97706', belly: '#fef3c7' }, // sunny gold
+          { body: '#34d399', fin: '#059669', belly: '#d1fae5' }, // mint green
+          { body: '#a78bfa', fin: '#7c3aed', belly: '#ede9fe' }, // lavender
+          { body: '#fb923c', fin: '#ea580c', belly: '#ffedd5' }, // tangerine
+          { body: '#f472b6', fin: '#db2777', belly: '#fce7f3' }, // rose
+          { body: '#60a5fa', fin: '#2563eb', belly: '#dbeafe' }  // sky blue
+        ];
+
+    const state = {
+      items: [],             // Complete bank: { key, type, text, speakText, audioUrl }
+      queue: [],             // Current round questions
+      currentOptions: [],    // Up to six visible options for this question
+      currentIdx: 0,
+      stars: 0,
+      soundOn: true,
+      speechRate: 0.88,
+      wrongSet: new Set(),   // Item keys answered incorrectly at least once
+      currentHadWrong: false,
+      caughtItems: [],
+      locked: false,
+      customMap: {},         // item key -> { speakText, audioUrl }
+      twVoice: null,
+      audioCtx: null,
+      mediaRecorder: null,
+      recordingKey: null,
+      currentAudio: null,
+      speechTimer: null
+    };
+
+    const setupModal = document.getElementById('setupModal');
+    const doneModal = document.getElementById('doneModal');
+    const charInput = document.getElementById('charInput');
+    const wordInput = document.getElementById('wordInput');
+    const setupSummary = document.getElementById('setupSummary');
+    const inputValidation = document.getElementById('inputValidation');
+    const charConfigList = document.getElementById('charConfigList');
+    const charCountLabel = document.getElementById('charCountLabel');
+    const rateSelect = document.getElementById('rateSelect');
+    const voiceStatus = document.getElementById('voiceStatus');
+    const startGameBtn = document.getElementById('startGameBtn');
+    const clearInputBtn = document.getElementById('clearInputBtn');
+    const openSetupBtn = document.getElementById('openSetupBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const speakerBtn = document.getElementById('speakerBtn');
+    const speakerWrap = document.getElementById('speakerWrap');
+    const feedbackBanner = document.getElementById('feedbackBanner');
+    const progressBadge = document.getElementById('progressBadge');
+    const starBadge = document.getElementById('starBadge');
+    const basketList = document.getElementById('basketList');
+    const pond = document.getElementById('pond');
+    const fishPool = document.getElementById('fishPool');
+    const netOverlay = document.getElementById('netOverlay');
+    const statTotal = document.getElementById('statTotal');
+    const statFirstTry = document.getElementById('statFirstTry');
+    const reviewSection = document.getElementById('reviewSection');
+    const reviewChips = document.getElementById('reviewChips');
+    const retryWrongBtn = document.getElementById('retryWrongBtn');
+    const replayAllBtn = document.getElementById('replayAllBtn');
+    const changeCharsBtn = document.getElementById('changeCharsBtn');
+
+    function ensureAudioCtx() {
+      if (!state.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) state.audioCtx = new AudioCtx();
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playSfx(type) {
+      if (!state.soundOn) return;
+      ensureAudioCtx();
+      const ctx = state.audioCtx;
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = type === 'correct'
+        ? [523.25, 659.25, 783.99, 1046.5]
+        : type === 'win'
+          ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+          : null;
+
+      if (notes) {
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === 'correct' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * (type === 'correct' ? 0.07 : 0.09));
+          gain.gain.setValueAtTime(0.18, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.09 + 0.36);
+        });
+      } else {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.22);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) {
+        voiceStatus.textContent = '此瀏覽器不支援語音合成，建議使用錄音功能';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      const tw = voices.find(v => v.lang.toLowerCase() === 'zh-tw') ||
+                 voices.find(v => v.lang.toLowerCase().startsWith('zh-hant')) ||
+                 voices.find(v => v.lang.toLowerCase().startsWith('zh'));
+      state.twVoice = tw || null;
+      voiceStatus.textContent = tw
+        ? `已連線語音：${tw.name}`
+        : voices.length > 0
+          ? '將使用預設中文語音（可搭配錄音更精準）'
+          : '正在等待瀏覽器載入語音…';
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function stopQuestionAudio() {
+      if (state.speechTimer) {
+        clearTimeout(state.speechTimer);
+        state.speechTimer = null;
+      }
+      if (state.currentAudio) {
+        state.currentAudio.pause();
+        state.currentAudio.currentTime = 0;
+        state.currentAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      speakerWrap.classList.remove('playing');
+    }
+
+    function speakItem(item) {
+      if (!item) return;
+      stopQuestionAudio();
+      speakerWrap.classList.add('playing');
+
+      if (item.audioUrl) {
+        const audio = new Audio(item.audioUrl);
+        state.currentAudio = audio;
+        const finish = () => {
+          if (state.currentAudio === audio) state.currentAudio = null;
+          speakerWrap.classList.remove('playing');
+        };
+        audio.onended = finish;
+        audio.onerror = finish;
+        audio.play().catch(finish);
+        return;
+      }
+
+      if (!('speechSynthesis' in window)) {
+        speakerWrap.classList.remove('playing');
+        setFeedback('wrong', '此瀏覽器無法播放語音，請回設定頁使用錄音功能。');
+        return;
+      }
+
+      const textToSpeak = (item.speakText || item.text || '').trim();
+      // Chrome / Edge 在 cancel() 後立即 speak() 可能卡住，保留短暫緩衝。
+      state.speechTimer = setTimeout(() => {
+        state.speechTimer = null;
+        const utter = new SpeechSynthesisUtterance(textToSpeak);
+        utter.lang = 'zh-TW';
+        if (state.twVoice) utter.voice = state.twVoice;
+        utter.rate = state.speechRate;
+        utter.pitch = 1.05;
+        utter.onend = () => speakerWrap.classList.remove('playing');
+        utter.onerror = (event) => {
+          if (event.error !== 'canceled' && event.error !== 'interrupted') {
+            console.warn('Speech synthesis error:', event.error);
+          }
+          speakerWrap.classList.remove('playing');
+        };
+        window.speechSynthesis.speak(utter);
+      }, 120);
+    }
+
+    function unique(values) {
+      return [...new Set(values)];
+    }
+
+    function parseChars(raw) {
+      const chars = Array.from(raw || '').filter(ch =>
+        /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\u3105-\u3129]/.test(ch)
+      );
+      return unique(chars);
+    }
+
+    function parseWords(raw) {
+      return unique((raw || '')
+        .split(/[\s,，、;；]+/)
+        .map(word => word.replace(/^[。！？：:「」『』（）()【】《》]+|[。！？：:「」『』（）()【】《》]+$/g, '').trim())
+        .filter(Boolean));
+    }
+
+    function itemKey(type, text) {
+      return `${type}:${text}`;
+    }
+
+    function ensureConfig(type, text) {
+      const key = itemKey(type, text);
+      if (!state.customMap[key]) {
+        state.customMap[key] = { speakText: text, audioUrl: null };
+      }
+      return state.customMap[key];
+    }
+
+    function getInputItems() {
+      const chars = parseChars(charInput.value).map(text => ({ type: 'char', text }));
+      const words = parseWords(wordInput.value).map(text => ({ type: 'word', text }));
+      return [...chars, ...words].map(({ type, text }) => {
+        const key = itemKey(type, text);
+        const cfg = ensureConfig(type, text);
+        return { key, id: key, type, text, speakText: cfg.speakText || text, audioUrl: cfg.audioUrl || null };
+      });
+    }
+
+    function renderConfigList() {
+      const items = getInputItems();
+      const charCount = items.filter(item => item.type === 'char').length;
+      const wordCount = items.filter(item => item.type === 'word').length;
+      setupSummary.textContent = `單字 ${charCount} 個｜詞語 ${wordCount} 個｜共 ${items.length} 題`;
+      charCountLabel.textContent = `共 ${items.length} 題`;
+      startGameBtn.disabled = items.length === 0;
+      inputValidation.textContent = items.length === 0 ? '請至少輸入一個單字或詞語' : '';
+      charConfigList.innerHTML = '';
+
+      if (items.length === 0) {
+        charConfigList.innerHTML = '<div style="font-size:13px; color:#94a3b8; text-align:center; padding:12px;">輸入單字或詞語後，這裡會自動產生發音設定。</div>';
+        return;
+      }
+
+      items.forEach(item => {
+        const cfg = state.customMap[item.key];
+        const row = document.createElement('div');
+        row.className = 'char-config-item';
+
+        const glyph = document.createElement('span');
+        glyph.className = 'cfg-glyph';
+        glyph.textContent = item.text;
+        glyph.title = item.text;
+        row.appendChild(glyph);
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className = 'cfg-type';
+        typeBadge.textContent = item.type === 'char' ? '單字' : '詞語';
+        row.appendChild(typeBadge);
+
+        const label = document.createElement('span');
+        label.style.fontSize = '12px';
+        label.style.color = '#64748b';
+        label.textContent = '代唸：';
+        row.appendChild(label);
+
+        const homoInput = document.createElement('input');
+        homoInput.type = 'text';
+        homoInput.className = 'cfg-homophone';
+        homoInput.value = cfg.speakText === item.text ? '' : cfg.speakText;
+        homoInput.placeholder = `預設唸「${item.text}」`;
+        homoInput.addEventListener('input', () => {
+          cfg.speakText = homoInput.value.trim() || item.text;
+          row.querySelectorAll('.poly-pill').forEach(pill => {
+            pill.classList.toggle('active', pill.dataset.speak === cfg.speakText);
+          });
+        });
+        row.appendChild(homoInput);
+
+        if (item.type === 'char' && POLYPHONE_MAP[item.text]) {
+          const pills = document.createElement('div');
+          pills.className = 'cfg-poly-pills';
+          POLYPHONE_MAP[item.text].forEach(opt => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'poly-pill' + (cfg.speakText === opt.speak ? ' active' : '');
+            pill.textContent = opt.label;
+            pill.dataset.speak = opt.speak;
+            pill.addEventListener('click', () => {
+              cfg.speakText = opt.speak;
+              homoInput.value = opt.speak === item.text ? '' : opt.speak;
+              pills.querySelectorAll('.poly-pill').forEach(p => p.classList.remove('active'));
+              pill.classList.add('active');
+              speakItem({ ...item, speakText: cfg.speakText, audioUrl: cfg.audioUrl });
+            });
+            pills.appendChild(pill);
+          });
+          row.appendChild(pills);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'cfg-actions';
+
+        const testBtn = document.createElement('button');
+        testBtn.type = 'button';
+        testBtn.className = 'mini-btn';
+        testBtn.textContent = '🔊 試聽';
+        testBtn.addEventListener('click', () => {
+          speakItem({ ...item, speakText: cfg.speakText, audioUrl: cfg.audioUrl });
+        });
+        actions.appendChild(testBtn);
+
+        const recBtn = document.createElement('button');
+        recBtn.type = 'button';
+        recBtn.className = 'mini-btn' + (cfg.audioUrl ? ' has-rec' : '');
+        recBtn.textContent = cfg.audioUrl ? '🎙️ 已錄音（重錄）' : '🎙️ 錄音';
+        recBtn.addEventListener('click', () => toggleRecordForItem(item.key, recBtn));
+        actions.appendChild(recBtn);
+
+        if (cfg.audioUrl) {
+          const delRecBtn = document.createElement('button');
+          delRecBtn.type = 'button';
+          delRecBtn.className = 'mini-btn';
+          delRecBtn.textContent = '✕';
+          delRecBtn.title = '刪除錄音，改回語音合成';
+          delRecBtn.addEventListener('click', () => {
+            URL.revokeObjectURL(cfg.audioUrl);
+            cfg.audioUrl = null;
+            renderConfigList();
+          });
+          actions.appendChild(delRecBtn);
+        }
+
+        row.appendChild(actions);
+        charConfigList.appendChild(row);
+      });
+    }
+
+    async function toggleRecordForItem(key, btnEl) {
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        state.mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        inputValidation.textContent = '此裝置不支援麥克風錄音，請使用同音代唸功能';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const recorder = new MediaRecorder(stream);
+        state.mediaRecorder = recorder;
+        state.recordingKey = key;
+        btnEl.classList.add('recording');
+        btnEl.textContent = '⏹️ 停止（錄音中）';
+
+        recorder.ondataavailable = event => {
+          if (event.data.size > 0) chunks.push(event.data);
+        };
+        recorder.onstop = () => {
+          stream.getTracks().forEach(track => track.stop());
+          const cfg = state.customMap[key];
+          if (cfg.audioUrl) URL.revokeObjectURL(cfg.audioUrl);
+          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+          cfg.audioUrl = URL.createObjectURL(blob);
+          state.recordingKey = null;
+          state.mediaRecorder = null;
+          renderConfigList();
+        };
+        recorder.start();
+        // 詞語可能較長，最長保留 6 秒。
+        setTimeout(() => {
+          if (recorder.state === 'recording') recorder.stop();
+        }, 6000);
+      } catch (error) {
+        btnEl.classList.remove('recording');
+        btnEl.textContent = '🎙️ 無法存取麥克風';
+        inputValidation.textContent = '無法使用麥克風，請檢查瀏覽器權限。';
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initPondBubbles() {
+      for (let i = 0; i < 10; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        const size = 10 + Math.random() * 18;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${5 + Math.random() * 90}%`;
+        bubble.style.bottom = '-20px';
+        bubble.style.animationDuration = `${5 + Math.random() * 6}s`;
+        bubble.style.animationDelay = `${Math.random() * 5}s`;
+        pond.appendChild(bubble);
+      }
+    }
+
+    function startRound(itemKeys = null) {
+      stopQuestionAudio();
+      const allItems = getInputItems();
+      if (allItems.length === 0) {
+        renderConfigList();
+        (charInput.value.trim() ? wordInput : charInput).focus();
+        return;
+      }
+
+      const selectedItems = itemKeys
+        ? allItems.filter(item => itemKeys.includes(item.key))
+        : allItems;
+      if (selectedItems.length === 0) return;
+
+      state.speechRate = parseFloat(rateSelect.value) || 0.88;
+      state.items = allItems;
+      state.queue = shuffle(selectedItems.map(item => ({ ...item })));
+      state.currentIdx = 0;
+      state.stars = 0;
+      state.wrongSet = new Set();
+      state.currentHadWrong = false;
+      state.caughtItems = [];
+      state.locked = false;
+
+      setupModal.classList.add('hidden');
+      doneModal.classList.add('hidden');
+      renderBasket();
+      prepareQuestion('題目準備好了！請點一下喇叭聽聲音 🔊');
+    }
+
+    function updateHeader() {
+      const total = state.queue.length;
+      const current = total ? Math.min(state.currentIdx + 1, total) : 0;
+      progressBadge.textContent = `第 ${current} / ${total} 題`;
+      starBadge.textContent = `⭐ ${state.stars} 分`;
+    }
+
+    function setFeedback(type, message) {
+      feedbackBanner.className = `feedback-banner ${type}`;
+      feedbackBanner.textContent = message;
+    }
+
+    function renderBasket() {
+      basketList.innerHTML = '';
+      if (state.caughtItems.length === 0) {
+        const span = document.createElement('span');
+        span.style.fontSize = '13px';
+        span.style.color = '#64748b';
+        span.textContent = '撈到的字詞會跳進這裡喔！';
+        basketList.appendChild(span);
+        return;
+      }
+      state.caughtItems.forEach(item => {
+        const chip = document.createElement('span');
+        chip.className = 'caught-chip';
+        chip.textContent = item.text;
+        basketList.appendChild(chip);
+      });
+    }
+
+    function buildOptions(target) {
+      const byText = new Map([[target.text, target]]);
+      shuffle(state.items).forEach(item => {
+        if (byText.size < 6 && !byText.has(item.text)) byText.set(item.text, item);
+      });
+      return shuffle([...byText.values()]);
+    }
+
+    function lengthClass(text) {
+      const len = Array.from(text).length;
+      if (len <= 1) return 'len-1';
+      if (len === 2) return 'len-2';
+      if (len === 3) return 'len-3';
+      if (len === 4) return 'len-4';
+      return 'len-long';
+    }
+
+    function renderFishPool() {
+      fishPool.innerHTML = '';
+      state.currentOptions.forEach((item, index) => {
+        const palette = FISH_PALETTES[index % FISH_PALETTES.length];
+        const lenClass = lengthClass(item.text);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `fish-card ${lenClass}`;
+        btn.setAttribute('aria-label', `選擇 ${item.text}`);
+        btn.innerHTML = `
+          <svg class="fish-svg" viewBox="0 0 140 110" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M102,55 L134,26 C138,44 138,66 134,84 Z" fill="${palette.fin}" />
+            <path d="M46,24 C58,6 82,8 92,26 Z" fill="${palette.fin}" />
+            <path d="M56,86 C64,100 80,98 86,84 Z" fill="${palette.fin}" />
+            <ellipse cx="62" cy="55" rx="48" ry="36" fill="${palette.body}" stroke="#ffffff" stroke-width="3" />
+            <ellipse cx="56" cy="57" rx="31" ry="26" fill="${palette.belly}" />
+            <circle cx="24" cy="44" r="6" fill="#ffffff" />
+            <circle cx="22.5" cy="44" r="3" fill="#0f172a" />
+            <path d="M16,60 Q22,66 28,61" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="fish-char ${lenClass}">${escapeHtml(item.text)}</span>
+        `;
+        btn.addEventListener('click', () => handleFishClick(item, btn));
+        fishPool.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>'"]/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      })[char]);
+    }
+
+    function prepareQuestion(message) {
+      stopQuestionAudio();
+      const target = state.queue[state.currentIdx];
+      if (!target) return;
+      state.currentOptions = buildOptions(target);
+      state.locked = false;
+      renderFishPool();
+      updateHeader();
+      setFeedback('neutral', message);
+    }
+
+    function triggerNetAt(fishEl) {
+      const pondRect = pond.getBoundingClientRect();
+      const fishRect = fishEl.getBoundingClientRect();
+      const centerX = fishRect.left - pondRect.left + fishRect.width / 2;
+      const centerY = fishRect.top - pondRect.top + fishRect.height / 2;
+      netOverlay.style.left = `${centerX}px`;
+      netOverlay.style.top = `${centerY}px`;
+      netOverlay.classList.remove('scoop');
+      void netOverlay.offsetWidth;
+      netOverlay.classList.add('scoop');
+    }
+
+    function handleFishClick(item, btnEl) {
+      if (state.locked) return;
+      const target = state.queue[state.currentIdx];
+      if (!target) return;
+      ensureAudioCtx();
+      triggerNetAt(btnEl);
+
+      // 以顯示文字判定，避免單字欄與詞語欄偶有相同內容時出現兩個相同答案。
+      if (item.text === target.text) {
+        state.locked = true;
+        stopQuestionAudio();
+        playSfx('correct');
+        if (!state.currentHadWrong) state.stars += 1;
+        state.caughtItems.push(target);
+        btnEl.classList.add('caught-anim');
+        setFeedback('correct', `太棒了！成功撈到「${target.text}」！`);
+        renderBasket();
+        updateHeader();
+
+        setTimeout(() => {
+          state.currentIdx += 1;
+          state.currentHadWrong = false;
+          if (state.currentIdx >= state.queue.length) {
+            showDoneModal();
+          } else {
+            prepareQuestion('下一題準備好了！請點一下喇叭聽聲音 🔊');
+          }
+        }, 650);
+      } else {
+        playSfx('wrong');
+        state.currentHadWrong = true;
+        state.wrongSet.add(target.key);
+        btnEl.classList.remove('wrong-shake');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong-shake');
+        setFeedback('wrong', `這隻是「${item.text}」喔，再點喇叭聽一次找找看！`);
+      }
+    }
+
+    function showDoneModal() {
+      stopQuestionAudio();
+      playSfx('win');
+      const total = state.queue.length;
+      statTotal.textContent = total;
+      statFirstTry.textContent = total - state.wrongSet.size;
+      reviewChips.innerHTML = '';
+
+      if (state.wrongSet.size > 0) {
+        reviewSection.style.display = 'block';
+        retryWrongBtn.style.display = 'inline-flex';
+        state.wrongSet.forEach(key => {
+          const item = state.queue.find(question => question.key === key) || state.items.find(question => question.key === key);
+          if (!item) return;
+          const chip = document.createElement('span');
+          chip.className = 'review-chip';
+          chip.textContent = item.text;
+          reviewChips.appendChild(chip);
+        });
+      } else {
+        reviewSection.style.display = 'none';
+        retryWrongBtn.style.display = 'none';
+      }
+      doneModal.classList.remove('hidden');
+    }
+
+    function onInputsChanged() {
+      renderConfigList();
+    }
+
+    charInput.addEventListener('input', onInputsChanged);
+    wordInput.addEventListener('input', onInputsChanged);
+
+    clearInputBtn.addEventListener('click', () => {
+      charInput.value = '';
+      wordInput.value = '';
+      renderConfigList();
+      charInput.focus();
+    });
+
+    document.querySelectorAll('.preset-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        charInput.value = chip.dataset.chars || '';
+        wordInput.value = chip.dataset.words || '';
+        renderConfigList();
+      });
+    });
+
+    startGameBtn.addEventListener('click', () => {
+      ensureAudioCtx();
+      startRound();
+    });
+
+    openSetupBtn.addEventListener('click', () => {
+      stopQuestionAudio();
+      renderConfigList();
+      setupModal.classList.remove('hidden');
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      soundToggleBtn.textContent = state.soundOn ? '🔊 音效：開' : '🔇 音效：關';
+    });
+
+    speakerBtn.addEventListener('click', () => {
+      ensureAudioCtx();
+      const target = state.queue[state.currentIdx];
+      if (target) speakItem(target);
+    });
+
+    replayAllBtn.addEventListener('click', () => startRound());
+
+    retryWrongBtn.addEventListener('click', () => {
+      const wrongKeys = [...state.wrongSet];
+      if (wrongKeys.length > 0) startRound(wrongKeys);
+    });
+
+    changeCharsBtn.addEventListener('click', () => {
+      stopQuestionAudio();
+      doneModal.classList.add('hidden');
+      renderConfigList();
+      setupModal.classList.remove('hidden');
+    });
+
+    initPondBubbles();
+    renderConfigList();
+
+  </script>
+</body>
+</html>
